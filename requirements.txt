@@ -1,0 +1,18 @@
+#pip install -r requirements.txt
+
+ollama
+chromadb
+pdfplumber 
+langchain
+langchain-core
+langchain-ollama
+langchain-community
+langchain_text_splitters
+langchain_classic.retrievers.multi_query
+langchain.prompts
+unstructured
+unstructured[all-docs]
+fastembed
+pikepdf
+sentence-transformers
+elevenlabs
