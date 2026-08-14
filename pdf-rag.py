@@ -1,3 +1,5 @@
+#rag mechanism 
+# data ingestion -> chunking -> embedding -> vector database -> retrieval -> llm data generation
 # main.py
 
 import os
@@ -86,6 +88,11 @@ Question: {question}
 
     prompt = ChatPromptTemplate.from_template(template)
 
+    #chain has 4 elements: retriever, prompt, llm, and output parser
+    #1 chain takes in user question & passes it to the retriever which browses vector store & return relevant chunks
+    #2 prompt takes in the retrieved chunks and user question & formats it into a prompt for the llm
+    #3 llm takes in the prompt and generates a response
+    #4 output parser takes in the llm response and formats it into a string output
     chain = (
         {"context": retriever, "question": RunnablePassthrough()}
         | prompt
